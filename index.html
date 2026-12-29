@@ -5,63 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Download HunyBuny v1.0.5</title>
   <style>
-    body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-      background: #f4f6f9;
-      padding: 16px;
-    }
-    .card {
-      background: #ffffff;
-      padding: 32px 24px;
-      border-radius: 18px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-      text-align: center;
-      max-width: 380px;
-      width: 100%;
-    }
+    body { font-family: 'Segoe UI', Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background: #f4f6f9; padding: 16px; }
+    .card { background: #fff; padding: 32px 24px; border-radius: 18px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); text-align: center; max-width: 360px; width: 100%; }
     h2 { margin: 0 0 8px; color: #222; }
     p { color: #555; margin: 0 0 22px; font-size: 15px; }
-    .btn {
-      display: block;
-      margin: 12px 0;
-      padding: 14px 20px;
-      background: #e53935;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 12px;
-      font-weight: bold;
-      font-size: 15px;
-    }
-    .btn.secondary {
-      background: #37474f;
-      font-size: 14px;
-      padding: 12px 18px;
-    }
+    .btn { display: block; padding: 15px 22px; background: #e53935; color: #fff; text-decoration: none; border-radius: 12px; font-weight: bold; font-size: 16px; cursor: pointer; border: none; width: 100%; }
     .btn:hover { opacity: 0.92; }
+    #info { margin-top: 12px; font-size: 12px; color: #777; }
   </style>
 </head>
 <body>
   <div class="card">
     <h2>HunyBuny App</h2>
     <p>Latest Version: <b>v1.0.5</b></p>
-
-    <a class="btn" href="https://github.com" download>
-      Download HunyBuny (Recommended • 35 MB)
-    </a>
-
-    <a class="btn secondary" href="https://github.com" download>
-      Download for Older Phones (32-bit • 27.8 MB)
-    </a>
-
-    <a class="btn secondary" href="https://github.com" download>
-      Download for PC / Emulator (x86_64 • 40 MB)
-    </a>
+    <button class="btn" onclick="autoDownload()">Download HunyBuny</button>
+    <div id="info">Auto-detecting your device...</div>
   </div>
+
+  <script>
+    function getBestApkUrl() {
+      const ua = navigator.userAgent.toLowerCase();
+      const base = "https://github.com";
+      if (ua.includes("x86_64") || ua.includes("win64") || ua.includes("windows") || ua.includes("macintosh")) {
+        return { url: base + "HunyBuny.p.apk", label: "PC / Emulator (x86_64 • 40 MB)" };
+      }
+      if (ua.includes("armv7") || ua.includes("armeabi")) {
+        return { url: base + "HunyBuny.l.apk", label: "32-bit Android (27.8 MB)" };
+      }
+      return { url: base + "HunyBuny.apk", label: "64-bit Android (35 MB)" };
+    }
+
+    const best = getBestApkUrl();
+    document.getElementById("info").innerText = "Detected: " + best.label;
+
+    function autoDownload() {
+      window.location.href = best.url;
+    }
+  </script>
 </body>
 </html>
-
