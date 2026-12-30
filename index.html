@@ -25,14 +25,15 @@
   <script>
     function getBestApkUrl() {
       const ua = navigator.userAgent.toLowerCase();
-      const base = "https://github.com";
+      const repo = ["https://github.com/", "hunybunyapp/", "hunybuny-app/", "releases/download/v1.0.5/"].join("");
+      
       if (ua.includes("x86_64") || ua.includes("win64") || ua.includes("windows") || ua.includes("macintosh")) {
-        return { url: base + "HunyBuny.p.apk", label: "PC / Emulator (x86_64 • 40 MB)" };
+        return { url: repo + "HunyBuny.p.apk", label: "PC / Emulator (x86_64 • 40 MB)" };
       }
       if (ua.includes("armv7") || ua.includes("armeabi")) {
-        return { url: base + "HunyBuny.l.apk", label: "32-bit Android (27.8 MB)" };
+        return { url: repo + "HunyBuny.l.apk", label: "32-bit Android (27.8 MB)" };
       }
-      return { url: base + "HunyBuny.apk", label: "64-bit Android (35 MB)" };
+      return { url: repo + "HunyBuny.apk", label: "64-bit Android (35 MB)" };
     }
 
     const best = getBestApkUrl();
